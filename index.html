@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>DSP COMMAND v32 Stable Lead Import</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#147a32">
+<style>
+:root{--green:#147a32;--dark:#102d1a;--soft:#f4faf4;--line:#dfe8df;--text:#1e251f}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7f6;color:var(--text)}.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.side{background:var(--dark);color:white;padding:18px;height:100vh;overflow:auto;position:sticky;top:0}.brand{background:white;border-radius:16px;padding:10px;margin-bottom:12px}.brand img{width:100%;display:block}.side h1{font-size:22px;margin:8px 0 2px}.side p{font-size:12px;color:#d5e6d7;margin:0 0 12px}.nav button{width:100%;text-align:left;border:0;border-radius:10px;padding:10px 12px;background:transparent;color:white;margin:4px 0;cursor:pointer}.nav button.active,.nav button:hover{background:#1e7d3b}.main{padding:20px}.topbar{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px}.topLogo{display:flex;gap:14px;align-items:center}.topLogo img{height:70px;max-width:250px;object-fit:contain}.small{font-size:12px;color:#637066}.section{display:none}.section.active{display:block}.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 6px 20px rgba(0,0,0,.04)}.cards{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px;margin-bottom:16px}.card b{font-size:12px;color:#647068}.card .num{font-size:24px;font-weight:800;color:var(--green);margin-top:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px}label{display:block;font-size:12px;font-weight:700;margin:8px 0 5px;color:#405044}input,select,textarea{width:100%;border:1px solid #cfdacf;border-radius:10px;background:white;padding:10px;font-size:14px}textarea{min-height:72px}.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;margin-top:10px}.secondary{background:#eef5ee;color:#123;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;margin:4px}.msg{font-size:12px;color:var(--green);font-weight:700;margin-left:8px}.err{color:#a31212}.pill{background:#eef7ee;border:1px solid #d8ead8;color:#17642b;border-radius:999px;padding:4px 8px;font-size:12px;display:inline-block;margin:2px}table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}th,td{border-bottom:1px solid #e7eee7;padding:9px;text-align:left;vertical-align:top;font-size:13px}th{background:#eff6ef}.clickable{cursor:pointer}.clickable:hover{background:#f3faf3}.hide{display:none!important}.calendarControls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.calendarHead{font-weight:800;text-align:center;background:#eff6ef;border:1px solid var(--line);border-radius:10px;padding:8px}.calendarDay{min-height:125px;background:white;border:1px solid var(--line);border-radius:12px;padding:8px;overflow:auto}.calendarDate{font-weight:800;margin-bottom:5px}.calendarEvent{background:#eef7ee;border-left:4px solid var(--green);border-radius:8px;padding:7px;margin:5px 0;font-size:12px;line-height:1.25;cursor:pointer}.calendarEvent b{display:block}.modalOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}.modalOverlay.active{display:flex}.modalCard{background:white;border-radius:18px;max-width:850px;width:100%;max-height:88vh;overflow:auto;padding:18px}.modalHeader{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.detailGrid{display:grid;grid-template-columns:repeat(2,minmax(180px,1fr));gap:10px}.detailItem{background:#f7fbf7;border:1px solid var(--line);border-radius:12px;padding:10px}.detailItem b{display:block;font-size:12px;color:#5b675d}.detailActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.eventDetailTitle{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{height:70px;width:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.result{white-space:pre-wrap;background:#f2f7f2;border-radius:12px;padding:12px;margin-top:10px}.ai-box{background:#102d1a;color:white;border-radius:18px;padding:18px}@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.topbar{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.grid,.grid3{grid-template-columns:1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}.calendarGrid{display:block}.calendarHead{display:none}.calendarDay{min-height:auto;margin-bottom:8px}.calendarDay:empty{display:none}.topLogo{display:block}.topLogo img{width:100%;height:auto}.calendarEvent{font-size:14px;padding:10px}table{display:block;overflow-x:auto;white-space:nowrap}}
+.dropzone{border:2px dashed #88b88f;background:#f7fbf7;border-radius:18px;padding:28px;text-align:center;cursor:pointer;transition:.15s}
+.dropzone.dragover{background:#e8f5e9;border-color:#147a32;transform:scale(1.01)}
+.importBadges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.importBadges span{background:white;border:1px solid #d9e8d9;border-radius:999px;padding:5px 9px;font-size:12px}
+@media print{.side,.searchbar,.utils,button,input,select,textarea{display:none!important}.app{display:block}.main{padding:0}.section{display:none}.section.active{display:block}.panel,.card{box-shadow:none;border:1px solid #ccc}}
+</style></head><body><div class="app"><aside class="side"><div class="brand"><img src="dsp_logo.png" alt="DSP Logo"></div><h1>DSP COMMAND</h1><p>Business Intelligence & Operations Center</p><div id="nav" class="nav"></div></aside><main class="main"><div class="topbar"><div class="topLogo"><img src="dsp_logo.png" alt="DSP Logo"><div><h2 id="title">Dashboard</h2><div class="small">Dalsimer Spitz & Peck Floral & Event Decorators<br>dalsimerspitzandpeck.com • <b>info@dspfloral.com</b> • <span id="ver"></span></div></div></div><div class="searchbar"><input id="globalSearch" placeholder="Search DSP COMMAND..."><select id="globalSales"><option value="">All Salespeople</option></select><button class="secondary" onclick="runSearch()">Search</button></div><div class="utils"><button class="secondary" onclick="window.print()">🖨 Print</button><button class="secondary" onclick="emailSection()">✉ Email</button><button class="secondary" onclick="shareSection()">↗ Share</button><button class="secondary" onclick="resetOldCaches()">Clear App Cache</button></div></div>
+<section id="Dashboard" class="section active"><div class="panel"><div class="topLogo"><img src="dsp_logo.png"><div><h2>DSP COMMAND Dashboard</h2><p class="small">Owner view for leads, bookings, schedule, production, vendors, labor, overhead, and reporting.</p></div></div></div><div class="panel"><b>Quick Add:</b><br><button class="primary" onclick="show('Leads')">+ Lead</button> <button class="primary" onclick="show('Weekly Booking')">+ Booking</button> <button class="primary" onclick="show('Schedule')">+ Event</button> <button class="primary" onclick="show('Vendor Bills')">+ Vendor Bill</button> <button class="primary" onclick="show('Production')">+ Production</button></div><div id="cards" class="cards"></div><div class="grid"><div class="panel"><h3>Upcoming Events</h3><table id="dashEvents"></table></div><div class="panel"><h3>Top Venues / Sources</h3><table id="dashVenues"></table></div></div></section>
+<section id="Leads" class="section"><div class="panel"><h3>Leads</h3><form id="leadForm" class="grid"></form></div><div class="panel"><table id="leadTable"></table></div></section>
+<section id="Lead Import" class="section"><div class="panel"><h3>Drag & Drop Lead Import Center</h3><p class="small"><b>v32 stable import:</b> CSV, TSV, TXT, and XLSX uploads now import directly into the master Leads database, then update Leads, Search, Dashboard, Sales Team, Reports, and Backup. Numbers files should be exported as CSV/XLSX or copied/pasted because Apple does not provide reliable browser-only .numbers extraction.</p><div id="leadDropZone" class="dropzone" onclick="document.getElementById('leadFileInput').click()"><h3>Drop lead file here or tap to choose file</h3><p class="small">Direct import: CSV, TSV, TXT, XLSX. Paste workflow: Numbers, email lists, copied spreadsheet rows.</p><div class="importBadges"><span>Mac CSV</span><span>PC CSV</span><span>Excel XLSX</span><span>TSV/TXT</span><span>Numbers Paste</span><span>Email Paste</span></div></div><input id="leadFileInput" type="file" class="hide" accept=".csv,.tsv,.txt,.xlsx,.xls,.numbers,.pdf,.jpg,.jpeg,.png" onchange="loadLeadFile(event)"><div id="leadImportMsg" class="result small">Ready. Drag a file here, tap the box, or paste rows below.</div><div class="grid"><div><label>Paste Email Leads or Rows from Numbers/Excel</label><textarea id="leadPaste" placeholder="Paste copied spreadsheet rows or lead emails here"></textarea><button class="primary" onclick="previewPastedLeads()">Preview Pasted Leads</button><button class="primary" onclick="commitImportLeads()">Save Preview to Leads</button><button class="secondary" onclick="undoLastLeadImport()">Undo Last Import</button></div><div><label>Default Salesperson</label><select id="importSales"></select><label>Default Status</label><select id="importStatus"><option>New Lead</option><option>Appointment Scheduled</option><option>Estimate Sent</option><option>Booked</option><option>Lost</option></select><p class="small">File uploads save directly into Leads. Paste imports preview first, then use Save Preview to Leads.</p></div></div></div><div class="panel"><h3>Import Preview / Last Import</h3><div id="leadImportStats" class="result small">No import yet.</div><table id="leadImportTable"></table></div></section>
+<section id="Weekly Booking" class="section"><div class="panel"><h3>Weekly Booking Sheet</h3><form id="bookingForm" class="grid"></form></div><div class="panel"><table id="bookingTable"></table></div></section>
+<section id="Schedule" class="section"><div class="panel"><h3>Add Weekly Event Schedule</h3><p class="small"><b>v25 verified rebuild:</b> Schedule uses direct field IDs and a direct save button. No form-submit shortcut.</p><div id="scheduleForm" class="grid"></div><button id="saveEventBtn" class="primary" type="button" onclick="saveScheduleEvent()">Save Event</button><button class="secondary" type="button" onclick="addSampleEvent()">Add Test Event</button><button class="secondary" type="button" onclick="testStorage()">Test Storage</button><span id="eventSaveMsg" class="msg"></span><div id="scheduleDebug" class="small"></div></div><div class="panel"><h3>Schedule View</h3><button id="listBtn" class="secondary" onclick="setScheduleView('list')">List View</button><button id="calBtn" class="secondary" onclick="setScheduleView('calendar')">Calendar View</button><div id="listView"><table id="eventTable"></table></div><div id="calendarView" class="hide"><div class="calendarControls"><div><label>Calendar Month</label><input id="calendarMonth" type="month" onchange="renderCalendar()"></div><div><label>Salesperson</label><select id="calendarSales" onchange="renderCalendar()"><option value="">All Salespeople</option></select></div><button class="secondary" onclick="calendarToday()">Current Month</button></div><div id="calendarSummary" class="small"></div><div id="scheduleCalendar"></div></div></div></section>
+
+<section id="Event Details" class="section"><div class="panel"><div class="eventDetailTitle"><div><h3 id="eventDetailHeading">Event Details</h3><div id="eventDetailSub" class="small">Select an event from Schedule list or calendar.</div></div><div class="detailActions"><button class="secondary" onclick="show('Schedule')">Back to Schedule</button><button class="secondary" onclick="printEventDetail()">Print Event</button><button class="secondary" onclick="emailCurrentEvent()">Email Event</button><button class="secondary" onclick="shareCurrentEvent()">Share Event</button></div></div><div id="eventDetailView"></div></div><div class="panel"><h3>Edit Event Details</h3><div id="eventDetailEditForm" class="grid"></div><button class="primary" onclick="saveEventDetailEdits()">Save Event Changes</button><button class="secondary" onclick="deleteCurrentEvent()">Delete Event</button><span id="eventDetailMsg" class="msg"></span></div></section>
+<section id="Production" class="section"><div class="panel"><h3>Production Worksheet</h3><form id="prodForm" class="grid"></form></div><div class="panel"><h3>Production Photos</h3><div class="grid"><div><label>Event / Client</label><input id="photoEvent"><label>Photo Type</label><select id="photoType"><option>Centerpiece</option><option>Key Design Item</option><option>Ceremony</option><option>Sweetheart Table</option><option>Head Table</option><option>Custom Install</option></select><label>Upload Photos</label><input type="file" id="photoFiles" accept="image/*" multiple><label>Notes</label><textarea id="photoNotes"></textarea><button class="primary" onclick="savePhotos()">Save Photos</button></div><p class="small">Photos are saved locally. Export backups often.</p></div></div><div class="panel"><table id="prodTable"></table><h3>Photo Gallery</h3><table id="photoTable"></table></div></section>
+<section id="Venues" class="section"><div class="panel"><h3>Venues / Recommended Accounts</h3><form id="venueForm" class="grid"></form></div><div class="panel"><table id="venueTable"></table></div></section>
+<section id="Sales Team" class="section"><div class="panel"><h3>Sales Team</h3><p>Brian • Bobby • Steven • John • Maddy</p><table id="salesTable"></table></div></section>
+<section id="Labor" class="section"><div class="panel"><h3>Labor - Weekly / Monthly</h3><form id="laborForm" class="grid"></form></div><div class="panel"><table id="laborTable"></table></div></section>
+<section id="Vendor Bills" class="section"><div class="panel"><h3>Vendor Bills / Flower COGS</h3><form id="billForm" class="grid"></form><label>Attach Bill File Name / Note</label><input id="billFileNote" placeholder="Optional invoice file reference"></div><div class="panel"><table id="billTable"></table></div></section>
+<section id="Financials" class="section"><div class="panel"><h3>Manual Financial Summary</h3><p class="small">No bank or live financial connections.</p><form id="finForm" class="grid"></form></div><div class="panel"><table id="finTable"></table></div></section>
+<section id="Overhead" class="section"><div class="panel"><h3>Overhead</h3><form id="overForm" class="grid"></form></div><div class="panel"><table id="overTable"></table></div></section>
+<section id="Attachments" class="section"><div class="panel"><h3>Attachments Manager</h3><p class="small">All locally stored files linked to leads, bookings, events, production, venues, labor, vendor bills, financials, and overhead. Large files can fill phone/browser storage, so export backups often.</p><div class="warn"><b>Storage note:</b> Best for invoices, photos, PDFs, and documents under 2MB each. For very large files, store the original in iCloud/Drive and attach a note or smaller copy here.</div></div><div class="panel"><table id="attachmentTable"></table></div></section>
+<section id="Reports" class="section"><div class="panel"><h3>Reports + Business Analysis</h3><div class="grid3"><div><label>Report Type</label><select id="reportType" onchange="renderReports()"><option>Monthly</option><option>Yearly</option></select></div><div><label>Month</label><input id="reportMonth" type="month" onchange="renderReports()"></div><div><label>Year</label><input id="reportYear" type="number" onchange="renderReports()"></div></div></div><div id="reportOut"></div><div class="panel"><h3>Equation Guide</h3><p class="small"><b>Revenue</b> = manual revenue + weekly bookings + booked lead estimates. <b>Flower COGS</b> = manual flower cost + vendor bills categorized as Fresh Flowers, Greenery, or Floral Supplies. <b>Total COGS</b> = flower COGS + other vendor bills + labor + trucking + miscellaneous direct costs. <b>Gross Profit</b> = revenue minus total COGS. <b>Net Profit Estimate</b> = gross profit minus overhead.</p></div></section>
+<section id="Search" class="section"><div class="panel"><h3>Universal Search</h3><input id="searchInput" placeholder="Search leads, events, venues, bills..."><label>Salesperson Filter</label><select id="searchSales"><option value="">All Salespeople</option></select><button class="primary" onclick="runSearch(true)">Search</button><div id="quickSales"></div></div><div class="panel"><table id="searchResults"></table></div></section>
+<section id="AI Insights" class="section"><div class="ai-box"><h3>AI Business Advisor</h3><p>Uses your locally saved dashboard data to summarize trends. No bank connections.</p><button class="primary" onclick="askAI()">Generate Snapshot</button><div id="aiResult" class="result"></div></div></section>
+<section id="Backup" class="section"><div class="panel"><h3>Backup / Restore</h3><label>Apple ID / iCloud Label</label><input id="appleIdEmail" placeholder="example@icloud.com"><button class="primary" onclick="saveAppleId()">Save Label</button><button class="primary" onclick="exportBackup()">Export Backup File</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup</button><input id="importFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)"><label>Last Backup</label><input id="lastBackup" readonly></div></section>
+</main></div><div id="eventModal" class="modalOverlay" onclick="if(event.target.id==='eventModal') closeEventModal()"><div class="modalCard"><div class="modalHeader"><div><h2 id="eventModalTitle">Event Details</h2><div id="eventModalSub" class="small"></div></div><button class="secondary" onclick="closeEventModal()">Close</button></div><div id="eventModalBody"></div></div></div>
+<script>
+'use strict';
+const VERSION='DSP_COMMAND_v33_TESTED_IMPORT_FIX';
+const DB='dspcommand_v29_data';
+const LEGACY_DBS=['dspcommand_v25_data'];
+const sales=['Brian','Bobby','Steven','John','Maddy'];
+const sections=['Dashboard','Leads','Lead Import','Weekly Booking','Schedule','Event Details','Production','Venues','Sales Team','Labor','Vendor Bills','Financials','Overhead','Attachments','Reports','Search','AI Insights','Backup'];
+const blank={leads:[],bookings:[],events:[],prod:[],photos:[],venues:[],labor:[],bills:[],fin:[],over:[],attachments:[]};
+let memoryStore={};
+function storageGet(k){try{return window.localStorage.getItem(k)}catch(e){return memoryStore[k]||null}}
+function storageSet(k,v){try{window.localStorage.setItem(k,v); return true}catch(e){memoryStore[k]=String(v); return true}}
+let currentSection='Dashboard', currentEventId=null, data=loadData(), importPreview=[];
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function money(v){return '$'+Number(v||0).toLocaleString(undefined,{maximumFractionDigits:0})}
+function pct(v){return Number(v||0).toFixed(1)+'%'}
+function loadData(){try{let old=storageGet(DB); if(!old){for(const k of LEGACY_DBS){old=storageGet(k); if(old)break}} if(old){return {...blank,...JSON.parse(old)}}}catch(e){console.error('loadData failed',e)} return JSON.parse(JSON.stringify(blank))}
+function saveData(){try{return storageSet(DB,JSON.stringify(data))}catch(e){console.error('saveData failed',e); alert('Save failed. Browser storage is full or blocked. Export backup and remove large photos.'); return false}}
+function msg(id,text='Saved ✓'){const el=$(id); if(el){el.textContent=' '+text; setTimeout(()=>{el.textContent=''},3500)}}
+function nav(){const n=$('nav'); n.innerHTML=sections.map(s=>`<button id="nav_${esc(s)}" onclick="show('${esc(s)}')">${esc(s)}</button>`).join('')}
+function show(s){currentSection=s; document.querySelectorAll('.section').forEach(x=>x.classList.remove('active')); $(s)?.classList.add('active'); document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active')); $('nav_'+s)?.classList.add('active'); $('title').textContent=s; if(s==='Schedule'){renderSchedule();renderCalendar()} if(s==='Event Details')renderEventDetail(); if(s==='Reports')renderReports();}
+function opt(list){return list.map(x=>`<option>${esc(x)}</option>`).join('')}
+function fieldHTML(f){return `<div><label>${esc(f.label)}</label>${f.type==='textarea'?`<textarea name="${esc(f.name)}"></textarea>`:f.type==='select'?`<select name="${esc(f.name)}">${opt(f.options)}</select>`:`<input name="${esc(f.name)}" type="${f.type||'text'}" ${f.step?`step="${f.step}"`:''}>`}</div>`}
+function scheduleFieldHTML(f){return `<div><label>${esc(f.label)}</label>${f.type==='textarea'?`<textarea id="sch_${esc(f.name)}"></textarea>`:f.type==='select'?`<select id="sch_${esc(f.name)}">${opt(f.options)}</select>`:`<input id="sch_${esc(f.name)}" type="${f.type||'text'}">`}</div>`}
+function formObject(form){const o={id:Date.now()+Math.floor(Math.random()*100000),createdAt:new Date().toISOString()}; new FormData(form).forEach((v,k)=>{if(!(v instanceof File))o[k]=v}); return o}
+function attachmentInputHTML(id){return `<div><label>Attach File(s)</label><input id="${id}_files" type="file" multiple><p class="small">Optional: PDFs, images, invoices, contracts, worksheets. Stored locally on this device.</p></div>`}
+function buildForm(id,fields,store){const form=$(id); if(!form)return; form.innerHTML=fields.map(fieldHTML).join('')+attachmentInputHTML(id)+`<div><button class="primary" type="submit">Save</button><span id="${id}_msg" class="msg"></span></div>`; form.onsubmit=async e=>{e.preventDefault(); const o=formObject(form); data[store].push(o); const ok=saveData(); if(!ok){data[store].pop();return} const files=$(`${id}_files`); if(files&&files.files&&files.files.length){await attachFiles(store,o.id,files.files,false)} form.reset(); renderAll(); renderAttachments(); msg(id+'_msg','Saved with attachments ✓')};}
+
+const leadFields=[{label:'Client / Bride & Groom',name:'client'},{label:'Phone',name:'phone'},{label:'Email',name:'email'},{label:'Wedding Date',name:'weddingDate',type:'date'},{label:'Venue',name:'venue'},{label:'Lead Source / Recommended Account',name:'source'},{label:'Venue Salesperson',name:'venueSales'},{label:'DSP Salesperson',name:'salesperson',type:'select',options:sales},{label:'Appointment Date',name:'apptDate',type:'date'},{label:'Appointment Type',name:'apptType',type:'select',options:['Virtual','In Person']},{label:'Visited Location',name:'location',type:'select',options:['Valley Stream','Huntington','Livingston NJ','Virtual']},{label:'Estimate Given',name:'estimate',type:'number'},{label:'Status',name:'status',type:'select',options:['New Lead','Appointment Scheduled','Consultation Completed','Estimate Sent','Booked','Lost','Cancelled']},{label:'Notes',name:'notes',type:'textarea'}];
+const bookingFields=[{label:'Week Of',name:'weekOf',type:'date'},{label:'Booking Date',name:'date',type:'date'},{label:'Salesperson',name:'salesperson',type:'select',options:sales},{label:'Client',name:'client'},{label:'Venue',name:'venue'},{label:'Contract Amount',name:'amount',type:'number'},{label:'Commission %',name:'commissionPct',type:'number'},{label:'Location',name:'location',type:'select',options:['Valley Stream','Huntington','Livingston NJ','Virtual']},{label:'Notes',name:'notes',type:'textarea'}];
+const eventFields=[{label:'Event Date',name:'date',type:'date'},{label:'Client',name:'client'},{label:'Venue',name:'venue'},{label:'Salesperson',name:'salesperson',type:'select',options:sales},{label:'Access Time',name:'access',type:'time'},{label:'Setup Start',name:'setup',type:'time'},{label:'Photo Time',name:'photo',type:'time'},{label:'Ceremony Time',name:'ceremony',type:'time'},{label:'Cocktail Hour',name:'cocktail',type:'time'},{label:'Reception Start',name:'reception',type:'time'},{label:'Strip Time',name:'strip',type:'time'},{label:'Exit Deadline',name:'exit',type:'time'},{label:'Lead Installer',name:'leadInstaller'},{label:'Crew',name:'crew'},{label:'Truck / Van',name:'truck'},{label:'Notes / Venue Logistics',name:'notes',type:'textarea'}];
+const prodFields=[{label:'Event Date',name:'date',type:'date'},{label:'Client',name:'client'},{label:'Designer',name:'designer'},{label:'Flower Worksheet',name:'flowers',type:'textarea'},{label:'Equipment Worksheet',name:'equipment',type:'textarea'},{label:'Personal Flowers',name:'personal',type:'textarea'},{label:'Status',name:'status',type:'select',options:['Not Started','In Production','Complete','Loaded','Delivered','Returned']},{label:'Notes',name:'notes',type:'textarea'}];
+const venueFields=[{label:'Venue / Account',name:'venue'},{label:'Location',name:'location'},{label:'Sales Contact',name:'contact'},{label:'Email',name:'email'},{label:'Phone',name:'phone'},{label:'Commission %',name:'commission',type:'number'},{label:'DSP Owner',name:'salesperson',type:'select',options:sales},{label:'Last Visit',name:'lastVisit',type:'date'},{label:'Notes',name:'notes',type:'textarea'}];
+const laborFields=[{label:'Mode',name:'mode',type:'select',options:['Weekly','Monthly']},{label:'Period',name:'period'},{label:'Office Payroll',name:'office',type:'number'},{label:'Install / Field Labor',name:'field',type:'number'},{label:'Breakdown Labor',name:'breakdown',type:'number'},{label:'Drivers',name:'drivers',type:'number'},{label:'Overtime',name:'overtime',type:'number'},{label:'Payroll Taxes',name:'taxes',type:'number'},{label:'Notes',name:'notes',type:'textarea'}];
+const billFields=[{label:'Date',name:'date',type:'date'},{label:'Month',name:'month',type:'month'},{label:'Vendor',name:'vendor'},{label:'Category',name:'category',type:'select',options:['Fresh Flowers','Greenery','Floral Supplies','Equipment','Rentals','Labor Vendor','Misc COGS']},{label:'Amount',name:'amount',type:'number'},{label:'Invoice #',name:'invoice'},{label:'Notes',name:'notes',type:'textarea'}];
+const finFields=[{label:'Month',name:'month',type:'month'},{label:'Wedding Revenue',name:'revenue',type:'number'},{label:'Rental Revenue',name:'rental',type:'number'},{label:'Flower Cost',name:'flower',type:'number'},{label:'Labor Cost',name:'labor',type:'number'},{label:'Trucking',name:'trucking',type:'number'},{label:'Misc Direct Costs',name:'misc',type:'number'},{label:'Notes',name:'notes',type:'textarea'}];
+const overFields=[{label:'Month',name:'month',type:'month'},{label:'Rents',name:'rent',type:'number'},{label:'Utilities',name:'utilities',type:'number'},{label:'Phone / Internet',name:'phoneInternet',type:'number'},{label:'Insurance',name:'insurance',type:'number'},{label:'Health Insurance',name:'health',type:'number'},{label:'Vehicles / Gas',name:'vehicles',type:'number'},{label:'Professional Fees',name:'professional',type:'number'},{label:'Software',name:'software',type:'number'},{label:'Marketing',name:'marketing',type:'number'},{label:'Other',name:'other',type:'number'}];
+function buildForms(){buildForm('leadForm',leadFields,'leads');buildForm('bookingForm',bookingFields,'bookings');buildScheduleInputs();buildForm('prodForm',prodFields,'prod');buildForm('venueForm',venueFields,'venues');buildForm('laborForm',laborFields,'labor');buildForm('billForm',billFields,'bills');buildForm('finForm',finFields,'fin');buildForm('overForm',overFields,'over')}
+function buildScheduleInputs(){ $('scheduleForm').innerHTML=eventFields.map(scheduleFieldHTML).join('')+attachmentInputHTML('scheduleForm'); }
+function scheduleObject(){const ev={id:Date.now()+Math.floor(Math.random()*100000),createdAt:new Date().toISOString()}; eventFields.forEach(f=>{const el=$('sch_'+f.name); ev[f.name]=el?el.value.trim():''}); return ev}
+function clearScheduleInputs(){eventFields.forEach(f=>{const el=$('sch_'+f.name); if(el) el.value=''}); const sp=$('sch_salesperson'); if(sp) sp.value='Brian'}
+async function saveScheduleEvent(){const ev=scheduleObject(); if(!ev.date){alert('Event Date is required.'); $('sch_date')?.focus(); return false} if(!ev.client && !ev.venue){alert('Enter at least client or venue.'); $('sch_client')?.focus(); return false} data.events.push(ev); const ok=saveData(); if(!ok){data.events.pop(); return false} const files=$('scheduleForm_files'); if(files&&files.files&&files.files.length){await attachFiles('events',ev.id,files.files,false); files.value=''} renderSchedule(); renderCalendar(); renderAll(false); renderAttachments(); updateScheduleDebug(); msg('eventSaveMsg',`Event saved ✓ (${data.events.length} total)`); clearScheduleInputs(); return true}
+function deleteRecord(store,id){if(confirm('Delete this record?')){data[store]=data[store].filter(x=>String(x.id)!==String(id)); saveData(); renderAll();}}
+function attachmentCount(store,id){return data.attachments.filter(a=>a.store===store&&String(a.recordId)===String(id)).length}
+function table(id,heads,rows,store,ids){const el=$(id); if(!el)return; el.innerHTML='<tr>'+heads.map(h=>`<th>${esc(h)}</th>`).join('')+'<th>Files</th><th>Actions</th></tr>'+(rows.length?rows.map((r,i)=>`<tr>${r.map(c=>`<td>${c??''}</td>`).join('')}<td>${attachmentCount(store,ids[i])}</td><td><button class="secondary" onclick="openAttachmentPicker('${store}',${ids[i]})">Attach</button><button class="secondary" onclick="deleteRecord('${store}',${ids[i]})">Delete</button></td></tr>`).join(''):`<tr><td colspan="${heads.length+2}">No records yet.</td></tr>`)}
+function renderSchedule(){const sorted=[...data.events].sort((a,b)=>(String(a.date||'')+String(a.access||'')).localeCompare(String(b.date||'')+String(b.access||''))); const rows=sorted.map(e=>`<tr class="clickable" onclick="openEvent(${e.id})"><td>${esc(e.date)}</td><td>${esc(e.client)}</td><td>${esc(e.venue)}</td><td>${esc(e.access)}</td><td>${esc(e.photo)}</td><td>${esc(e.ceremony)}</td><td>${esc(e.strip)}</td><td>${esc([e.leadInstaller,e.crew,e.truck].filter(Boolean).join(' / '))}</td><td><button class="secondary" onclick="event.stopPropagation();openEvent(${e.id})">Open</button><button class="secondary" onclick="event.stopPropagation();deleteRecord('events',${e.id})">Delete</button></td></tr>`).join(''); $('eventTable').innerHTML='<tr><th>Date</th><th>Client</th><th>Venue</th><th>Access</th><th>Photo</th><th>Ceremony</th><th>Strip</th><th>Crew/Truck</th><th>Actions</th></tr>'+(rows||'<tr><td colspan="9">No events saved yet.</td></tr>'); updateScheduleDebug();}
+function updateScheduleDebug(){const el=$('scheduleDebug'); if(el) el.textContent=`Schedule records saved locally: ${data.events.length}. Storage key: ${DB}.`}
+function setScheduleView(v){$('listView').classList.toggle('hide',v!=='list');$('calendarView').classList.toggle('hide',v!=='calendar'); if(v==='calendar')renderCalendar(); else renderSchedule()}
+function calendarToday(){const now=new Date();$('calendarMonth').value=now.toISOString().slice(0,7); renderCalendar()}
+function renderCalendar(){
+  const el=$('scheduleCalendar'); if(!el)return;
+  if(!$('calendarMonth').value)$('calendarMonth').value=new Date().toISOString().slice(0,7);
+  const month=$('calendarMonth').value;
+  const salesFilter=$('calendarSales').value;
+  const [y,m]=month.split('-').map(Number);
+  const first=new Date(y,m-1,1), last=new Date(y,m,0);
+  const events=data.events.filter(e=>(e.date||'').slice(0,7)===month && (!salesFilter||e.salesperson===salesFilter))
+    .sort((a,b)=>(String(a.date||'')+String(a.access||'')).localeCompare(String(b.date||'')+String(b.access||'')));
+  $('calendarSummary').textContent=`${events.length} event(s) for ${month}${salesFilter?' • '+salesFilter:''}`;
+  const isMobile=window.matchMedia && window.matchMedia('(max-width: 560px)').matches;
+  if(isMobile){
+    let days='';
+    for(let d=1;d<=last.getDate();d++){
+      const date=`${month}-${String(d).padStart(2,'0')}`;
+      const dayEvents=events.filter(e=>e.date===date);
+      if(dayEvents.length){
+        const label=new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+        days+=`<div class="calendarDay"><div class="calendarDate">${esc(label)}</div>${dayEvents.map(e=>`<button type="button" class="calendarEvent" onclick="openEvent(${e.id})"><b>${esc(e.client||'Unnamed')}</b><span>${esc(e.venue||'No venue')}</span></button>`).join('')}</div>`;
+      }
+    }
+    el.innerHTML=days||'<div class="calendarDay"><b>No events saved for this month.</b></div>';
+    return;
+  }
+  let html=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="calendarHead">${d}</div>`).join('');
+  for(let i=0;i<first.getDay();i++)html+='<div class="calendarDay"></div>';
+  for(let d=1;d<=last.getDate();d++){
+    const date=`${month}-${String(d).padStart(2,'0')}`;
+    const dayEvents=events.filter(e=>e.date===date);
+    html+=`<div class="calendarDay"><div class="calendarDate">${d}</div>${dayEvents.map(e=>`<button type="button" class="calendarEvent" onclick="openEvent(${e.id})"><b>${esc(e.client||'Unnamed')}</b><span>${esc(e.venue||'No venue')}</span></button>`).join('')}</div>`;
+  }
+  el.innerHTML=`<div class="calendarGrid">${html}</div>`;
+}
+function openEvent(id){
+  const e=data.events.find(x=>String(x.id)===String(id));
+  if(!e){alert('Event not found');return}
+  currentEventId=e.id;
+  renderEventDetail();
+  show('Event Details');
+}
+function renderEventDetail(){
+  const e=data.events.find(x=>String(x.id)===String(currentEventId));
+  if(!e){
+    $('eventDetailHeading').textContent='Event Details';
+    $('eventDetailSub').textContent='Select an event from Schedule list or calendar.';
+    $('eventDetailView').innerHTML='<p class="small">No event selected.</p>';
+    $('eventDetailEditForm').innerHTML='';
+    return;
+  }
+  $('eventDetailHeading').textContent=e.client||'Event Details';
+  $('eventDetailSub').textContent=[e.date,e.venue,e.salesperson].filter(Boolean).join(' • ');
+  $('eventDetailView').innerHTML=`<div class="detailGrid">${eventFields.map(f=>`<div class="detailItem"><b>${esc(f.label)}</b><div>${esc(e[f.name]||'-')}</div></div>`).join('')}</div><div class="panel"><h3>Event Attachments</h3>${attachmentLinks('events',e.id)}<label>Add Event Attachment(s)</label><input id="eventDetailFiles" type="file" multiple><button class="primary" onclick="addCurrentEventAttachments()">Save Event Attachment(s)</button></div>`;
+  $('eventDetailEditForm').innerHTML=eventFields.map(f=>{
+    const val=esc(e[f.name]||'');
+    if(f.type==='select') return `<div><label>${f.label}</label><select id="edit_${f.name}">${f.options.map(o=>`<option ${o===e[f.name]?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+    if(f.type==='textarea') return `<div><label>${f.label}</label><textarea id="edit_${f.name}">${val}</textarea></div>`;
+    return `<div><label>${f.label}</label><input id="edit_${f.name}" type="${f.type||'text'}" value="${val}"></div>`;
+  }).join('');
+}
+async function addCurrentEventAttachments(){if(!currentEventId){alert('No event selected.');return} const files=$('eventDetailFiles'); if(!files||!files.files.length){alert('Choose file(s) first.');return} await attachFiles('events',currentEventId,files.files,true); files.value=''; renderEventDetail();}
+function saveEventDetailEdits(){
+  const e=data.events.find(x=>String(x.id)===String(currentEventId));
+  if(!e){alert('No event selected.');return}
+  eventFields.forEach(f=>{const el=$('edit_'+f.name); if(el)e[f.name]=el.value.trim();});
+  if(!e.date){alert('Event Date is required.');return}
+  if(!e.client && !e.venue){alert('Enter at least client or venue.');return}
+  e.updatedAt=new Date().toISOString();
+  if(saveData()){
+    renderEventDetail(); renderSchedule(); renderCalendar(); renderAll(false);
+    msg('eventDetailMsg','Event updated ✓');
+  }
+}
+function printEventDetail(){window.print()}
+function emailCurrentEvent(){if(!currentEventId){alert('No event selected.');return} emailEvent(currentEventId)}
+function shareCurrentEvent(){
+  if(!currentEventId){alert('No event selected.');return}
+  const text=eventText(currentEventId);
+  if(navigator.share){navigator.share({title:'DSP Event',text}).catch(()=>{});}
+  else{navigator.clipboard?.writeText(text); alert('Event details copied.');}
+}
+function deleteCurrentEvent(){
+  if(!currentEventId){alert('No event selected.');return}
+  if(!confirm('Delete this event?')) return;
+  data.events=data.events.filter(x=>String(x.id)!==String(currentEventId));
+  currentEventId=null; saveData(); renderSchedule(); renderCalendar(); renderAll(false); show('Schedule');
+}
+function eventText(id){const e=data.events.find(x=>String(x.id)===String(id)); return eventFields.map(f=>`${f.label}: ${e?.[f.name]||''}`).join('\n')+'\nAttachments: '+linkedAttachmentsText('events',id)}
+function emailEvent(id){const e=data.events.find(x=>String(x.id)===String(id)); location.href='mailto:info@dspfloral.com?subject='+encodeURIComponent('DSP Event - '+(e?.client||'Event'))+'&body='+encodeURIComponent(eventText(id))}
+function closeEventModal(){$('eventModal').classList.remove('active')}
+function addSampleEvent(){const d=new Date().toISOString().slice(0,10); data.events.push({id:Date.now()+Math.floor(Math.random()*100000),date:d,client:'Test Client',venue:'Test Venue',salesperson:'Brian',access:'10:00',photo:'15:00',ceremony:'17:00',strip:'23:00',crew:'Test Crew',truck:'Truck 1',notes:'Sample event'}); saveData(); renderSchedule(); renderCalendar(); renderAll(false); updateScheduleDebug(); msg('eventSaveMsg','Test event saved ✓')}
+function testStorage(){try{storageSet('dsp_test','ok'); if(window.localStorage)window.localStorage.removeItem('dsp_test'); msg('eventSaveMsg','Storage OK ✓')}catch(e){alert('Storage blocked/full')}}
+function sum(arr,key){return arr.reduce((a,o)=>a+Number(o[key]||0),0)}
+function totalObj(o,skip=[]){return Object.entries(o).reduce((a,[k,v])=>skip.includes(k)?a:a+(isFinite(Number(v))?Number(v):0),0)}
+function renderAll(updateSched=true){const bookedLeads=data.leads.filter(l=>l.status==='Booked'); const revenue=sum(data.fin,'revenue')+sum(data.fin,'rental')+sum(data.bookings,'amount')+sum(bookedLeads,'estimate'); const flower=sum(data.fin,'flower')+data.bills.filter(b=>(b.category||'').toLowerCase().includes('flower')||(b.category||'').toLowerCase().includes('greenery')).reduce((a,b)=>a+Number(b.amount||0),0); const labor=sum(data.fin,'labor')+data.labor.reduce((a,l)=>a+totalObj(l,['id','mode','period','notes','createdAt']),0); const overhead=data.over.reduce((a,o)=>a+totalObj(o,['id','month','notes','createdAt']),0); const allBills=sum(data.bills,'amount'); const k=[['Revenue',money(revenue)],['Future Booked',money(sum(data.bookings,'amount')+sum(bookedLeads,'estimate'))],['Leads',data.leads.length],['Bookings',data.bookings.length+bookedLeads.length],['Scheduled Events',data.events.length],['Attachments',data.attachments.length],['Flower %',pct(revenue?flower/revenue*100:0)],['Labor %',pct(revenue?labor/revenue*100:0)],['Net Profit Est.',money(revenue-flower-labor-overhead-allBills+flower)]]; $('cards').innerHTML=k.map(x=>`<div class="card"><b>${x[0]}</b><div class="num">${x[1]}</div></div>`).join(''); table('leadTable',['Client','Venue','Sales','Appt','Type','Location','Estimate','Status'],data.leads.map(l=>[esc(l.client),esc(l.venue),esc(l.salesperson),esc(l.apptDate),esc(l.apptType),esc(l.location),money(l.estimate),`<span class="pill">${esc(l.status)}</span>`]),'leads',data.leads.map(x=>x.id)); table('bookingTable',['Week','Date','Sales','Client','Venue','Amount','Commission','Location'],data.bookings.map(b=>[esc(b.weekOf),esc(b.date),esc(b.salesperson),esc(b.client),esc(b.venue),money(b.amount),money(Number(b.amount||0)*Number(b.commissionPct||10)/100),esc(b.location)]),'bookings',data.bookings.map(x=>x.id)); if(updateSched){renderSchedule();renderCalendar()} table('prodTable',['Date','Client','Designer','Flowers','Equipment','Personal','Status'],data.prod.map(p=>[esc(p.date),esc(p.client),esc(p.designer),esc(p.flowers),esc(p.equipment),esc(p.personal),esc(p.status)]),'prod',data.prod.map(x=>x.id)); table('photoTable',['Event','Type','Notes','Photos'],data.photos.map(p=>[esc(p.event),esc(p.type),esc(p.notes),`<div class="thumbs">${(p.images||[]).map(src=>`<img src="${src}">`).join('')}</div>`]),'photos',data.photos.map(x=>x.id)); table('venueTable',['Venue','Location','Contact','Email','Phone','Commission','Owner','Last Visit'],data.venues.map(v=>[esc(v.venue),esc(v.location),esc(v.contact),esc(v.email),esc(v.phone),(v.commission||10)+'%',esc(v.salesperson),esc(v.lastVisit)]),'venues',data.venues.map(x=>x.id)); table('laborTable',['Mode','Period','Office','Field','Breakdown','Drivers','Overtime','Taxes'],data.labor.map(l=>[esc(l.mode),esc(l.period),money(l.office),money(l.field),money(l.breakdown),money(l.drivers),money(l.overtime),money(l.taxes)]),'labor',data.labor.map(x=>x.id)); table('billTable',['Date','Month','Vendor','Category','Amount','Invoice'],data.bills.map(b=>[esc(b.date),esc(b.month),esc(b.vendor),esc(b.category),money(b.amount),esc(b.invoice)]),'bills',data.bills.map(x=>x.id)); table('finTable',['Month','Revenue','Rental','Flower','Labor','Trucking','Misc'],data.fin.map(f=>[esc(f.month),money(f.revenue),money(f.rental),money(f.flower),money(f.labor),money(f.trucking),money(f.misc)]),'fin',data.fin.map(x=>x.id)); table('overTable',['Month','Rents','Utilities','Phone/Internet','Insurance','Health','Vehicles','Other'],data.over.map(o=>[esc(o.month),money(o.rent),money(o.utilities),money(o.phoneInternet),money(o.insurance),money(o.health),money(o.vehicles),money(Number(o.professional||0)+Number(o.software||0)+Number(o.marketing||0)+Number(o.other||0))]),'over',data.over.map(x=>x.id)); $('dashEvents').innerHTML='<tr><th>Date</th><th>Client</th><th>Venue</th><th>Access</th><th>Photo</th><th>Strip</th></tr>'+([...data.events].sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,8).map(e=>`<tr class="clickable" onclick="openEvent(${e.id})"><td>${esc(e.date)}</td><td>${esc(e.client)}</td><td>${esc(e.venue)}</td><td>${esc(e.access)}</td><td>${esc(e.photo)}</td><td>${esc(e.strip)}</td></tr>`).join('')||'<tr><td colspan="6">No upcoming events yet.</td></tr>'); const sources={}; data.leads.forEach(l=>sources[l.source||l.venue||'Unknown']=(sources[l.source||l.venue||'Unknown']||0)+Number(l.estimate||0)); data.bookings.forEach(b=>sources[b.venue||'Unknown']=(sources[b.venue||'Unknown']||0)+Number(b.amount||0)); $('dashVenues').innerHTML='<tr><th>Source / Venue</th><th>Value</th></tr>'+(Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>`<tr><td>${esc(x[0])}</td><td>${money(x[1])}</td></tr>`).join('')||'<tr><td colspan="2">No venue/source data yet.</td></tr>'); $('salesTable').innerHTML='<tr><th>Salesperson</th><th>Leads</th><th>Bookings</th><th>Booked Revenue</th><th>Close Rate</th></tr>'+sales.map(s=>{const ls=data.leads.filter(l=>l.salesperson===s), bs=ls.filter(l=>l.status==='Booked'), bk=data.bookings.filter(b=>b.salesperson===s); return `<tr><td>${s}</td><td>${ls.length}</td><td>${bs.length+bk.length}</td><td>${money(sum(bs,'estimate')+sum(bk,'amount'))}</td><td>${pct(ls.length?bs.length/ls.length*100:0)}</td></tr>`}).join(''); renderReports(); renderAttachments(); updateScheduleDebug();}
+function savePhotos(){const files=[...$('photoFiles').files]; if(!files.length){alert('Choose photo files first.');return} Promise.all(files.map(file=>new Promise(res=>{const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file)}))).then(images=>{data.photos.push({id:Date.now(),event:$('photoEvent').value,type:$('photoType').value,notes:$('photoNotes').value,images}); if(saveData()){$('photoFiles').value='';$('photoEvent').value='';$('photoNotes').value='';renderAll();alert('Photos saved.')}})}
+function fileToAttachment(file,store,recordId){return new Promise((resolve,reject)=>{if(file.size>2.5*1024*1024){reject(new Error(file.name+' is over 2.5MB. Use a smaller file or store externally.'));return} const r=new FileReader(); r.onload=()=>resolve({id:Date.now()+Math.floor(Math.random()*100000),store,recordId:String(recordId),name:file.name,type:file.type||'file',size:file.size,dataUrl:r.result,createdAt:new Date().toISOString()}); r.onerror=()=>reject(new Error('Could not read '+file.name)); r.readAsDataURL(file);})}
+async function attachFiles(store,recordId,fileList,rerender=true){const files=[...fileList]; if(!files.length)return true; const made=[]; try{for(const f of files){made.push(await fileToAttachment(f,store,recordId))} data.attachments.push(...made); const ok=saveData(); if(!ok){data.attachments=data.attachments.filter(a=>!made.some(m=>m.id===a.id));return false} if(rerender){renderAll(false);renderAttachments(); if(currentEventId)renderEventDetail()} return true}catch(e){alert(e.message||'Attachment failed.'); return false}}
+function openAttachmentPicker(store,recordId){const inp=document.createElement('input'); inp.type='file'; inp.multiple=true; inp.onchange=async()=>{await attachFiles(store,recordId,inp.files,true)}; inp.click()}
+function attachmentLinks(store,recordId){const list=data.attachments.filter(a=>a.store===store&&String(a.recordId)===String(recordId)); if(!list.length)return '<p class="small">No attachments yet.</p>'; return `<div class="attachList">${list.map(a=>`<div class="attachItem"><a href="${a.dataUrl}" download="${esc(a.name)}" target="_blank">${esc(a.name)}</a><div class="small">${esc(a.store)} • ${(Number(a.size||0)/1024).toFixed(0)} KB • ${esc(a.createdAt||'')}</div><button class="secondary" onclick="deleteAttachment(${a.id})">Delete File</button></div>`).join('')}</div>`}
+function deleteAttachment(id){if(!confirm('Delete this attachment from local storage?'))return; data.attachments=data.attachments.filter(a=>String(a.id)!==String(id)); saveData(); renderAttachments(); renderAll(false); if(currentEventId)renderEventDetail()}
+function renderAttachments(){const el=$('attachmentTable'); if(!el)return; const rows=data.attachments.map(a=>`<tr><td>${esc(a.store)}</td><td>${esc(a.recordId)}</td><td><a href="${a.dataUrl}" download="${esc(a.name)}" target="_blank">${esc(a.name)}</a></td><td>${(Number(a.size||0)/1024).toFixed(0)} KB</td><td>${esc(a.createdAt||'')}</td><td><button class="secondary" onclick="deleteAttachment(${a.id})">Delete</button></td></tr>`).join(''); el.innerHTML='<tr><th>Section</th><th>Record ID</th><th>File</th><th>Size</th><th>Added</th><th>Actions</th></tr>'+(rows||'<tr><td colspan="6">No attachments saved yet.</td></tr>')}
+function linkedAttachmentsText(store,id){const list=data.attachments.filter(a=>a.store===store&&String(a.recordId)===String(id)); return list.map(a=>`${a.name} (${Math.round(Number(a.size||0)/1024)} KB)`).join(', ')}
+function reportNumbers(type,val){
+  const matchMonth=m=>String(m||'')===String(val);
+  const matchYear=m=>String(m||'').slice(0,4)===String(val);
+  const match=type==='Monthly'?matchMonth:matchYear;
+  const f=data.fin.filter(x=>match(x.month));
+  const o=data.over.filter(x=>match(x.month));
+  const b=data.bills.filter(x=>match(x.month||x.date));
+  const bk=data.bookings.filter(x=>match(x.date||x.weekOf));
+  const bookedLeads=data.leads.filter(l=>l.status==='Booked'&&match(l.weddingDate||l.apptDate));
+  const ev=data.events.filter(x=>match(x.date));
+  const revenue=sum(f,'revenue')+sum(f,'rental')+sum(bk,'amount')+sum(bookedLeads,'estimate');
+  const flowerBillCats=['fresh flowers','greenery','floral supplies'];
+  const flowerBills=b.filter(x=>flowerBillCats.some(c=>(x.category||'').toLowerCase().includes(c))).reduce((a,x)=>a+Number(x.amount||0),0);
+  const flower=sum(f,'flower')+flowerBills;
+  const laborRecords=data.labor.reduce((a,l)=>match(l.period)?a+totalObj(l,['id','mode','period','notes','createdAt']):a,0);
+  const laborVendorBills=b.filter(x=>(x.category||'').toLowerCase().includes('labor')).reduce((a,x)=>a+Number(x.amount||0),0);
+  const labor=sum(f,'labor')+laborRecords+laborVendorBills;
+  const overhead=o.reduce((a,x)=>a+totalObj(x,['id','month','notes','createdAt']),0);
+  const trucking=sum(f,'trucking');
+  const miscDirect=sum(f,'misc');
+  const nonFlowerNonLaborBills=b.filter(x=>!flowerBillCats.some(c=>(x.category||'').toLowerCase().includes(c))&&!(x.category||'').toLowerCase().includes('labor')).reduce((a,x)=>a+Number(x.amount||0),0);
+  const vendorBills=sum(b,'amount');
+  const cogs=flower+labor+trucking+miscDirect+nonFlowerNonLaborBills;
+  const gross=revenue-cogs;
+  const net=gross-overhead;
+  return {revenue,flower,labor,overhead,trucking,miscDirect,vendorBills,nonFlowerNonLaborBills,cogs,gross,net,bookings:bk.length+bookedLeads.length,events:ev.length,attachments:data.attachments.length,avgEvent:ev.length?revenue/ev.length:0,avgBooking:(bk.length+bookedLeads.length)?revenue/(bk.length+bookedLeads.length):0}
+}
+function renderReports(){
+  if(!$('reportOut'))return; const type=$('reportType').value; const val=type==='Monthly'?$('reportMonth').value:$('reportYear').value; if(!val)return; const r=reportNumbers(type,val);
+  $('reportOut').innerHTML=`<div class="cards"><div class="card"><b>Revenue</b><div class="num">${money(r.revenue)}</div></div><div class="card"><b>Bookings</b><div class="num">${r.bookings}</div></div><div class="card"><b>Events</b><div class="num">${r.events}</div></div><div class="card"><b>Flower COGS</b><div class="num">${money(r.flower)}</div></div><div class="card"><b>Labor</b><div class="num">${money(r.labor)}</div></div><div class="card"><b>Other COGS</b><div class="num">${money(r.trucking+r.miscDirect+r.nonFlowerNonLaborBills)}</div></div><div class="card"><b>Total COGS</b><div class="num">${money(r.cogs)}</div></div><div class="card"><b>Gross Profit</b><div class="num">${money(r.gross)}</div></div><div class="card"><b>Overhead</b><div class="num">${money(r.overhead)}</div></div><div class="card"><b>Net Profit Est.</b><div class="num">${money(r.net)}</div></div><div class="card"><b>Flower %</b><div class="num">${pct(r.revenue?r.flower/r.revenue*100:0)}</div></div><div class="card"><b>Labor %</b><div class="num">${pct(r.revenue?r.labor/r.revenue*100:0)}</div></div><div class="card"><b>COGS %</b><div class="num">${pct(r.revenue?r.cogs/r.revenue*100:0)}</div></div><div class="card"><b>Overhead %</b><div class="num">${pct(r.revenue?r.overhead/r.revenue*100:0)}</div></div><div class="card"><b>Avg Revenue/Event</b><div class="num">${money(r.avgEvent)}</div></div><div class="card"><b>Attachments</b><div class="num">${r.attachments}</div></div></div><div class="panel"><h3>Production + Cost Snapshot</h3><table><tr><th>Metric</th><th>Value</th></tr><tr><td>Vendor Bills Entered</td><td>${money(r.vendorBills)}</td></tr><tr><td>Flower COGS</td><td>${money(r.flower)}</td></tr><tr><td>Total Production COGS</td><td>${money(r.cogs)}</td></tr><tr><td>Gross Profit Estimate</td><td>${money(r.gross)}</td></tr><tr><td>Net Profit Estimate</td><td>${money(r.net)}</td></tr></table></div>`
+}
+
+function csvSplit(line){
+  const out=[]; let cur=''; let q=false;
+  line=String(line??'');
+  for(let i=0;i<line.length;i++){
+    const ch=line[i], next=line[i+1];
+    if(ch==='"' && q && next==='"'){cur+='"'; i++; continue}
+    if(ch==='"'){q=!q; continue}
+    if(ch===',' && !q){out.push(cur.trim()); cur=''; continue}
+    cur+=ch;
+  }
+  out.push(cur.trim()); return out;
+}
+function splitRows(text){
+  return String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim().length);
+}
+function parseDelimitedText(txt, forcedDelim=''){
+  const lines=splitRows(txt);
+  if(!lines.length)return[];
+  const delim=forcedDelim || (lines[0].includes('\t')?'\t':',');
+  const rows=lines.map(line=>delim==='\t'?line.split('\t').map(x=>x.trim()):csvSplit(line));
+  return rowsToLeads(rows);
+}
+function keyName(h){
+  return String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+function fieldFromHeaders(obj, names){
+  const wanted=names.map(keyName);
+  for(const [k,v] of Object.entries(obj||{})){
+    if(wanted.includes(keyName(k)))return v;
+  }
+  return '';
+}
+function firstNonBlank(vals){return vals.find(v=>String(v??'').trim())||''}
+function normalizeLead(o){
+  const first=fieldFromHeaders(o,['first','first name','bride first','bride first name']);
+  const last=fieldFromHeaders(o,['last','last name','bride last','bride last name']);
+  const bride=fieldFromHeaders(o,['bride','bride name','client','client name','name','customer','customer name','contact','contact name']);
+  const groom=fieldFromHeaders(o,['groom','groom name','partner','fiance','fiancé']);
+  const combined=first||last ? [first,last].filter(Boolean).join(' ') : '';
+  let client=firstNonBlank([o.client,o.Client,o.name,o.Name,bride,combined]);
+  if(groom && client && !client.toLowerCase().includes(String(groom).toLowerCase())) client=client+' / '+groom;
+  const email=firstNonBlank([o.email,o.Email,fieldFromHeaders(o,['email','email address','e-mail','client email','bride email'])]);
+  const phone=firstNonBlank([o.phone,o.Phone,fieldFromHeaders(o,['phone','phone number','mobile','cell','cell phone','telephone','client phone','bride phone'])]);
+  const venue=firstNonBlank([o.venue,o.Venue,fieldFromHeaders(o,['venue','venue name','location','event location','catering hall','hall'])]);
+  const salesperson=firstNonBlank([o.salesperson,o.Salesperson,fieldFromHeaders(o,['salesperson','sales person','sales','dsp salesperson','assigned to']),$('importSales')?.value]);
+  const source=firstNonBlank([o.source,o.Source,fieldFromHeaders(o,['source','lead source','referral','recommended account','referring venue','referrer'])]);
+  const status=firstNonBlank([o.status,o.Status,fieldFromHeaders(o,['status','lead status']),$('importStatus')?.value,'New Lead']);
+  const estimate=firstNonBlank([o.estimate,o.Estimate,fieldFromHeaders(o,['estimate','estimate given','proposal','proposal amount','contract amount','amount','budget'])]);
+  const weddingDate=firstNonBlank([o.weddingDate,o['Wedding Date'],fieldFromHeaders(o,['wedding date','event date','date','eventdate'])]);
+  const apptDate=firstNonBlank([o.apptDate,o.appointmentDate,fieldFromHeaders(o,['appointment date','appt date','consultation date'])]);
+  const venueSales=firstNonBlank([o.venueSales,o['Venue Salesperson'],fieldFromHeaders(o,['venue salesperson','venue sales','catering manager','banquet manager'])]);
+  const notes=firstNonBlank([o.notes,o.Notes,fieldFromHeaders(o,['notes','comments','details'])]);
+  return {
+    id:o.id||Date.now()+Math.floor(Math.random()*1000000),
+    importBatchId:o.importBatchId||'',
+    importedAt:o.importedAt||'',
+    client:String(client||'').trim(),
+    email:String(email||'').trim(),
+    phone:String(phone||'').trim(),
+    venue:String(venue||'').trim(),
+    venueSales:String(venueSales||'').trim(),
+    salesperson:String(salesperson||'Brian').trim(),
+    source:String(source||'').trim(),
+    status:String(status||'New Lead').trim(),
+    estimate:String(estimate||'').replace(/[$,]/g,'').trim(),
+    weddingDate:String(weddingDate||'').trim(),
+    apptDate:String(apptDate||'').trim(),
+    notes:String(notes||'').trim()
+  }
+}
+function setImportMessage(text,isErr=false){
+  const msg=$('leadImportMsg');
+  if(msg){msg.textContent=text; msg.className='result small '+(isErr?'err':'')}
+}
+function setImportStats(text){
+  const el=$('leadImportStats');
+  if(el) el.textContent=text;
+}
+function rowsToLeads(rows){
+  if(!rows||!rows.length)return [];
+  rows=rows.filter(r=>Array.isArray(r)&&r.some(c=>String(c||'').trim()));
+  if(!rows.length)return [];
+  const headers=rows[0].map(x=>String(x||'').trim());
+  const hasHeaders=headers.some(h=>/client|name|bride|groom|email|phone|venue|date|source|sales|status|estimate|amount|appointment|contact/i.test(h));
+  const body=hasHeaders?rows.slice(1):rows;
+  return body.map((r,idx)=>{
+    const o={id:Date.now()+idx+Math.floor(Math.random()*100000),salesperson:$('importSales')?.value||'Brian',status:$('importStatus')?.value||'New Lead'};
+    if(hasHeaders){headers.forEach((h,i)=>{o[h]=r[i]||''})}
+    else {
+      o.client=r[0]||''; o.email=r[1]||''; o.phone=r[2]||''; o.venue=r[3]||''; o.weddingDate=r[4]||''; o.source=r[5]||''; o.estimate=r[6]||''; o.notes='Imported from spreadsheet without headers';
+    }
+    return normalizeLead(o)
+  }).filter(l=>l.client||l.email||l.phone||l.venue)
+}
+function renderLeadPreview(){
+  if(!$('leadImportTable'))return;
+  $('leadImportTable').innerHTML='<tr><th>Client</th><th>Email</th><th>Phone</th><th>Venue</th><th>Wedding Date</th><th>Sales</th><th>Status</th></tr>'+
+    (importPreview.map(l=>`<tr><td>${esc(l.client)}</td><td>${esc(l.email)}</td><td>${esc(l.phone)}</td><td>${esc(l.venue)}</td><td>${esc(l.weddingDate)}</td><td>${esc(l.salesperson)}</td><td>${esc(l.status)}</td></tr>`).join('')||'<tr><td colspan="7">No preview yet.</td></tr>');
+}
+function saveImportedLeads(leads, sourceLabel='import'){
+  const clean=(leads||[]).map(normalizeLead).filter(l=>l.client||l.email||l.phone||l.venue);
+  if(!clean.length){setImportMessage('No usable leads found. Check column names or paste rows manually.', true); setImportStats('0 leads imported.'); renderLeadPreview(); return false}
+  const batch='IMPORT_'+Date.now();
+  clean.forEach(l=>{l.importBatchId=batch; l.importedAt=new Date().toISOString()});
+  data.leads.push(...clean);
+  if(!saveData()){
+    data.leads=data.leads.filter(l=>l.importBatchId!==batch);
+    return false;
+  }
+  storageSet('dsp_lastLeadImportBatch',batch);
+  importPreview=clean;
+  renderLeadPreview();
+  renderAll();
+  setImportMessage(`Imported ${clean.length} lead(s) into the master Leads database from ${sourceLabel}.`);
+  setImportStats(`Last import: ${clean.length} lead(s). Batch: ${batch}. These now appear in Leads, Dashboard, Sales Team, Search, Reports, and Backup.`);
+  return true;
+}
+function commitImportLeads(){
+  if(!importPreview.length){alert('No preview leads to save.');return}
+  const count=importPreview.length;
+  if(saveImportedLeads(importPreview,'preview/paste')){
+    alert(count+' lead(s) saved into Leads.');
+  }
+}
+function undoLastLeadImport(){
+  const batch=storageGet('dsp_lastLeadImportBatch');
+  if(!batch){alert('No last import batch found.');return}
+  const count=data.leads.filter(l=>l.importBatchId===batch).length;
+  if(!count){alert('Last import batch has no remaining leads.');return}
+  if(!confirm('Remove the last imported batch of '+count+' lead(s)?'))return;
+  data.leads=data.leads.filter(l=>l.importBatchId!==batch);
+  saveData(); renderAll(); importPreview=[]; renderLeadPreview(); setImportMessage('Undid last import batch: '+count+' lead(s) removed.'); setImportStats('Last import undone.');
+}
+function xmlText(s){return String(s||'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")}
+function colLettersToIndex(ref){
+  const letters=String(ref||'').replace(/[^A-Z]/gi,'').toUpperCase();
+  let n=0; for(const ch of letters){n=n*26+(ch.charCodeAt(0)-64)} return n-1;
+}
+async function inflateRaw(bytes){
+  if(!('DecompressionStream' in window)) throw new Error('This browser cannot decompress XLSX files offline. Save/export as CSV or use Chrome/Edge/Safari with DecompressionStream support.');
+  const ds=new DecompressionStream('deflate-raw');
+  const stream=new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function u16(u,o){return u[o]|(u[o+1]<<8)}
+function u32(u,o){return (u[o]|(u[o+1]<<8)|(u[o+2]<<16)|(u[o+3]<<24))>>>0}
+async function unzipXlsx(buffer){
+  const u=new Uint8Array(buffer), files={};
+  let eocd=-1;
+  for(let i=u.length-22;i>=0&&i>u.length-70000;i--){
+    if(u[i]===0x50&&u[i+1]===0x4b&&u[i+2]===0x05&&u[i+3]===0x06){eocd=i;break}
+  }
+  if(eocd<0) throw new Error('Invalid XLSX/ZIP file.');
+  const entries=u16(u,eocd+10), cdSize=u32(u,eocd+12), cdOffset=u32(u,eocd+16);
+  let off=cdOffset, count=0;
+  while(off<u.length-46 && count<entries){
+    if(!(u[off]===0x50&&u[off+1]===0x4b&&u[off+2]===0x01&&u[off+3]===0x02)) break;
+    const method=u16(u,off+10), comp=u32(u,off+20);
+    const nlen=u16(u,off+28), xlen=u16(u,off+30), clen=u16(u,off+32);
+    const localOff=u32(u,off+42);
+    const name=new TextDecoder().decode(u.slice(off+46,off+46+nlen));
+    const lnlen=u16(u,localOff+26), lxlen=u16(u,localOff+28);
+    const start=localOff+30+lnlen+lxlen;
+    const data=u.slice(start,start+comp);
+    try{
+      let out=data;
+      if(method===8) out=await inflateRaw(data);
+      else if(method!==0) throw new Error('Unsupported ZIP compression method '+method);
+      files[name]=new TextDecoder().decode(out);
+    }catch(e){console.warn('Could not read '+name,e)}
+    off += 46+nlen+xlen+clen; count++;
+  }
+  return files;
+}
+async function parseXLSXFile(file){
+  const files=await unzipXlsx(await file.arrayBuffer());
+  const shared=[]; const ss=files['xl/sharedStrings.xml']||'';
+  (ss.match(/<si[\s\S]*?<\/si>/g)||[]).forEach(si=>shared.push(xmlText(si)));
+  const sheetName=Object.keys(files).find(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k))||'xl/worksheets/sheet1.xml';
+  const sheet=files[sheetName]; if(!sheet) throw new Error('No worksheet found in this XLSX file.');
+  const rows=[];
+  (sheet.match(/<row[\s\S]*?<\/row>/g)||[]).forEach(rowXml=>{
+    const row=[];
+    (rowXml.match(/<c\b[\s\S]*?<\/c>/g)||[]).forEach(c=>{
+      const ref=(c.match(/\br="([A-Z]+)\d+"/i)||[])[1]||'';
+      const idx=ref?colLettersToIndex(ref):row.length;
+      const isShared=/\bt="s"/.test(c);
+      const inline=(c.match(/<is[^>]*>([\s\S]*?)<\/is>/)||[])[1];
+      const v=(c.match(/<v[^>]*>([\s\S]*?)<\/v>/)||[])[1]||'';
+      row[idx]=inline?xmlText(inline):(isShared?(shared[Number(v)]||''):xmlText(v));
+    });
+    rows.push(row.map(x=>x||''));
+  });
+  return rowsToLeads(rows);
+}
+function handleUnsupportedFile(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith('.numbers')) setImportMessage('Apple Numbers files cannot be read directly by this browser app. Open in Numbers and export to CSV/XLSX, or copy rows from Numbers and paste them into the paste box. The importer will save those rows directly into Leads.', true);
+  else if(name.endsWith('.xls')) setImportMessage('Old Excel .xls files are not supported directly. Save as .xlsx or CSV, then drag/drop again.', true);
+  else setImportMessage('This file type was accepted by the chooser but cannot become lead records. Use CSV, TSV, TXT, XLSX, or pasted rows.', true);
+}
+async function loadLeadFile(e){
+  const f=e.target?.files?.[0]||e.dataTransfer?.files?.[0]; if(!f)return;
+  const name=f.name.toLowerCase(); setImportMessage('Reading '+f.name+'...');
+  try{
+    let leads=[];
+    if(name.endsWith('.csv')||name.endsWith('.txt')||name.endsWith('.tsv')){
+      const txt=await f.text();
+      leads=parseDelimitedText(txt,name.endsWith('.tsv')?'\t':'');
+      importPreview=leads; renderLeadPreview();
+      saveImportedLeads(leads,f.name);
+      return;
+    }
+    if(name.endsWith('.xlsx')){
+      leads=await parseXLSXFile(f);
+      importPreview=leads; renderLeadPreview();
+      saveImportedLeads(leads,f.name);
+      return;
+    }
+    handleUnsupportedFile(f);
+  }catch(err){console.error(err); setImportMessage('Could not import '+f.name+'. Try saving/exporting as CSV, or paste the rows into the paste box. Details: '+err.message,true)}
+  finally{if(e.target)e.target.value=''}
+}
+function loadLeadCsv(e){loadLeadFile(e)}
+function previewPastedLeads(){
+  const sp=$('importSales').value||'Brian', st=$('importStatus').value||'New Lead';
+  const raw=$('leadPaste').value.trim();
+  if(!raw){importPreview=[]; renderLeadPreview(); setImportStats('No pasted rows.'); return}
+  const lines=splitRows(raw);
+  if(lines.length>1){
+    const delim=lines[0].includes('\t')?'\t':',';
+    const rows=lines.map(line=>delim==='\t'?line.split('\t').map(x=>x.trim()):csvSplit(line));
+    importPreview=rowsToLeads(rows).map(l=>({...l,salesperson:l.salesperson||sp,status:l.status||st}));
+  } else {
+    importPreview=lines.map((line,i)=>normalizeLead({id:Date.now()+i,client:line,salesperson:sp,status:st,notes:'Imported from pasted email/list'}));
+  }
+  renderLeadPreview();
+  setImportMessage('Preview ready: '+importPreview.length+' lead(s). Click Save Preview to Leads.');
+  setImportStats('Preview only: '+importPreview.length+' lead(s). Not saved until you click Save Preview to Leads.');
+}
+
+function searchableRecords(){return Object.entries({Leads:data.leads,'Weekly Booking':data.bookings,Schedule:data.events,Production:data.prod,'Production Photos':data.photos,Venues:data.venues,Labor:data.labor,'Vendor Bills':data.bills,Financials:data.fin,Overhead:data.over,Attachments:data.attachments,'Sales Team':sales.map(name=>({name,salesperson:name}))}).flatMap(([category,items])=>items.map(item=>({category,item,text:JSON.stringify(item).toLowerCase()})))}
+function summary(o){return Object.entries(o).filter(([k,v])=>v&&k!=='images').slice(0,8).map(([k,v])=>`${k}: ${String(v).slice(0,80)}`).join(' • ')}
+function runSearch(fromPage=false){const q=((fromPage?$('searchInput').value:$('globalSearch').value)||'').trim().toLowerCase(); const sp=(fromPage?$('searchSales').value:$('globalSales').value)||''; const terms=q.split(/\s+/).filter(Boolean); const results=searchableRecords().filter(r=>(terms.length?terms.every(t=>r.text.includes(t)):true)&&(sp?r.text.includes(sp.toLowerCase()):true)).slice(0,100); show('Search'); $('searchInput').value=q;$('globalSearch').value=q;$('searchSales').value=sp;$('globalSales').value=sp; $('searchResults').innerHTML='<tr><th>Category</th><th>Match</th></tr>'+(results.map(r=>`<tr><td><b>${esc(r.category)}</b></td><td>${esc(summary(r.item))}</td></tr>`).join('')||'<tr><td colspan="2">No results found.</td></tr>')}
+function searchSalesperson(s){$('searchSales').value=s;$('globalSales').value=s;runSearch(true)}
+function askAI(){const y=new Date().getFullYear(); const r=reportNumbers('Yearly',String(y)); $('aiResult').textContent=`Current snapshot:\nRevenue: ${money(r.revenue)}\nNet Profit Est: ${money(r.net)}\nFlower %: ${pct(r.revenue?r.flower/r.revenue*100:0)}\nLabor %: ${pct(r.revenue?r.labor/r.revenue*100:0)}\nOverhead %: ${pct(r.revenue?r.overhead/r.revenue*100:0)}\nScheduled Events: ${data.events.length}`}
+function sectionText(){const sec=$(currentSection); const clone=sec.cloneNode(true); clone.querySelectorAll('button,input,select,textarea').forEach(el=>{const span=document.createElement('span');span.textContent=el.value||'';el.replaceWith(span)}); return clone.innerText.replace(/\n{3,}/g,'\n\n').trim()}
+function emailSection(){location.href='mailto:info@dspfloral.com?subject='+encodeURIComponent('DSP COMMAND - '+currentSection)+'&body='+encodeURIComponent(sectionText())}
+async function shareSection(){const text='DSP COMMAND - '+currentSection+'\n\n'+sectionText(); if(navigator.share){try{await navigator.share({title:'DSP COMMAND - '+currentSection,text});return}catch(e){}} try{await navigator.clipboard.writeText(text); alert('Copied for sharing.')}catch(e){alert('Share unavailable. Use Print or Email.')}}
+function saveAppleId(){storageSet('dsp_appleId',$('appleIdEmail').value); alert('Saved.')}
+function exportBackup(){const blob=new Blob([JSON.stringify({version:VERSION,exportedAt:new Date().toISOString(),appleId:storageGet('dsp_appleId')||'',data},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='DSP_COMMAND_backup_'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json'; a.click(); URL.revokeObjectURL(a.href); storageSet('dsp_lastBackup',new Date().toLocaleString()); loadBackupFields()}
+function importBackup(e){const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{try{const imp=JSON.parse(r.result); data={...blank,...(imp.data||imp)}; saveData(); if(imp.appleId)storageSet('dsp_appleId',imp.appleId); storageSet('dsp_lastBackup','Imported '+new Date().toLocaleString()); loadBackupFields(); renderAll(); alert('Backup imported.')}catch(err){alert('Import failed.')}}; r.readAsText(f); e.target.value=''}
+function loadBackupFields(){if($('appleIdEmail'))$('appleIdEmail').value=storageGet('dsp_appleId')||''; if($('lastBackup'))$('lastBackup').value=storageGet('dsp_lastBackup')||'No backup exported yet'}
+async function resetOldCaches(){try{if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r=>r.unregister()))} if('caches' in window){const keys=await caches.keys(); await Promise.all(keys.map(k=>caches.delete(k)))} alert('Old app cache cleared. Reload once.')}catch(e){alert('Cache clear attempted. Reload once.')}}
+
+function initLeadDropZone(){
+  const z=$('leadDropZone'); if(!z)return;
+  ['dragenter','dragover'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add('dragover')}));
+  ['dragleave','drop'].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove('dragover')}));
+  z.addEventListener('drop',e=>loadLeadFile(e));
+}
+function populate(){['globalSales','searchSales','importSales','calendarSales'].forEach(id=>{const el=$(id); if(el){const keep=el.querySelector('option')?.outerHTML||'<option value="">All Salespeople</option>'; el.innerHTML=keep+sales.map(s=>`<option>${s}</option>`).join('')}}); $('quickSales').innerHTML='<br>'+sales.map(s=>`<button class="secondary" onclick="searchSalesperson('${s}')">${s}</button>`).join('')}
+function init(){ $('ver').textContent=VERSION; nav(); populate(); buildForms(); const now=new Date(); $('reportYear').value=now.getFullYear(); $('reportMonth').value=now.toISOString().slice(0,7); $('calendarMonth').value=now.toISOString().slice(0,7); renderLeadPreview(); renderAll(); loadBackupFields(); initLeadDropZone(); show('Dashboard'); }
+init();
+</script></body></html>
